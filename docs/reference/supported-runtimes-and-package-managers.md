@@ -49,7 +49,7 @@ identifiers or package names by hand. See
 
 Python 2.7 and Perl are not in the capability matrix. Gateway lists `python27` as a host runtime
 name, but there is no Graft generation, package endpoint, or Caller path for it today. `perl` is not
-accepted by `gg --runtime` in Gateway 1.5.2. Do not infer a CPAN workflow or a Python 2.7 generated
+accepted by `gg --runtime` in Gateway 1.5.6. Do not infer a CPAN workflow or a Python 2.7 generated
 package. Follow release notes until a complete path is added.
 
 ## Next steps

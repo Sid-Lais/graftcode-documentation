@@ -20,7 +20,8 @@ Pass the built module as the first positional argument (`gg ./path/to/module.dll
 Gateway uses these default ports:
 
 - WebSocket service calls: port `80`;
-- Vision HTTP UI: port `81` (Vision and `/status` are also served on port `80`);
+- Vision HTTP UI: port `81` (Vision and `/status` are also served on port `80`, and on the HTTP/2
+  port when `--http2Server` is enabled);
 - optional TCP server: port `82`;
 - optional HTTP/2 server: port `83`.
 

@@ -126,7 +126,7 @@ names in the installed package:
 ## Operations
 
 - Store `GC_PROJECT_KEY` as a secret; it overrides `--projectKey`.
-- Use `GG_DEBUG` only for controlled diagnosis because it logs byte traffic.
+- Use `GG_VERBOSITY=debug` only for controlled diagnosis because it can log invocation data.
 - Gateway provides `GET /status` for liveness. It does not provide a dedicated readiness or metrics
   endpoint unless a newer product version explicitly adds one.
 - Pin and test Gateway plus generated packages together; there is no universal cross-major

@@ -35,12 +35,12 @@ RUN dotnet publish -c Release -o /app
 FROM mcr.microsoft.com/dotnet/aspnet:9.0
 
 # Pin the Gateway release you deploy. Set a checksum when the release publishes one.
-ARG GRAFTCODE_GATEWAY_VERSION=1.3.8
+ARG GRAFTCODE_GATEWAY_VERSION=1.5.6
 # ARG GRAFTCODE_GATEWAY_SHA256=<sha256-from-release-if-published>
 
 RUN apt-get update && apt-get install -y --no-install-recommends wget curl \
  && wget -O /tmp/gg.deb \
-      "https://github.com/grft-dev/graftcode-gateway/releases/download/${GRAFTCODE_GATEWAY_VERSION}/gg_linux_amd64.deb" \
+      "https://github.com/grft-dev/graftcode-gateway/releases/download/v${GRAFTCODE_GATEWAY_VERSION}/gg_linux_amd64.deb" \
  # && echo "${GRAFTCODE_GATEWAY_SHA256}  /tmp/gg.deb" | sha256sum -c - \
  && dpkg -i /tmp/gg.deb && rm /tmp/gg.deb \
  && apt-get purge -y wget && apt-get clean && rm -rf /var/lib/apt/lists/*

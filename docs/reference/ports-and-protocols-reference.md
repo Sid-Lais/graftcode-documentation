@@ -47,12 +47,14 @@ only the HTTP/2 endpoint/configuration emitted by Vision.
 CORS affects browser HTTP surfaces and is configured with `--corsAllowedOrigins` or `--corsConfig`;
 it is not a substitute for authentication.
 
-`GET /status` (liveness, returns `200 OK`) and `GET /GV` (Vision) are served on both the WebSocket
-port (`80`) and the HTTP port (`81`). The tutorials use port `80`.
+`GET /status` (liveness, returns `200 OK`) and `GET /GV` (Vision) are served on the WebSocket port
+(`80`), the HTTP port (`81`), and the HTTP/2 port when `--http2Server` is enabled. Port `81` needs
+both `--GV` and `--httpServer` (both on by default); port `80` can be turned off with
+`--webSocketServer=0`. The tutorials use port `80`.
 
 MCP clients connect to `POST /mcp` on the WebSocket and HTTP ports, and on the HTTP/2 port when
 `--http2Server` is enabled; see
-[Endpoint and session](https://docs.graftcode.com/how-to-guides/expose-receiver-methods-for-mcp#4-endpoint-and-session).
+[Endpoint and session](https://docs.graftcode.com/how-to-guides/expose-receiver-methods-for-mcp#3-endpoint-and-session).
 No dedicated metrics port, maximum message size, idle timeout, or proxy configuration is provided.
 
 ## Next steps

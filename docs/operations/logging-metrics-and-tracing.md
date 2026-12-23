@@ -10,8 +10,8 @@ description: "Capture Gateway logs and integrate trace propagation with existing
 Capture Gateway standard output/error and Receiver logs with instance, release, module, and runtime
 labels. Log startup discovery and publication separately from invocation failures.
 
-`GG_DEBUG=1` or `TRUE` logs incoming and outgoing byte traffic. Use it only for controlled diagnosis;
-payload bytes can expose sensitive data and increase log volume.
+`GG_VERBOSITY=debug` (or `--verbosity debug`) turns on debug output. Use it only for controlled
+diagnosis; it can include invocation data and increases log volume.
 
 ## Tracing
 

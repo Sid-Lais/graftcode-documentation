@@ -62,8 +62,8 @@ gg ./MyApp.dll --config ./plugin-config.json
 
 - `name` is the base library name, the same on every platform. Gateway loads `<name>.dll` on Windows,
   `lib<name>.so` on Linux, and `lib<name>.dylib` on macOS. Do not add the `lib` prefix yourself.
-- Put the plugin library next to the config file or in the working directory. Release archives
-  contain the plugin library for one platform.
+- Gateway looks for the plugin library in the config file's directory, then the working directory,
+  then its own installation directory. Release archives contain the plugin library for one platform.
 - Linux Kafka also needs `libsasl2.so.2` and `libsasl2.so.2.0.25` from the same archive next to
   `libKafkaPlugin.so`.
 - Verified local Docker setups for every plugin are in the repository's
